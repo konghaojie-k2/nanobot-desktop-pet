@@ -31,26 +31,26 @@ function startNanobotGateway() {
 
   // 检查配置文件是否存在
   if (!fs.existsSync(NANOBOT_CONFIG)) {
-    console.log('[小龙虾] Nanobot 未初始化，请先运行:');
-    console.log('[小龙虾]   cd vendor/nanobot && uv sync');
-    console.log('[小龙虾]   uv run nanobot onboard --config ../../../.nanobot/config.json');
+    console.log('[NanoBot] Nanobot 未初始化，请先运行:');
+    console.log('[NanoBot]   cd vendor/nanobot && uv sync');
+    console.log('[NanoBot]   uv run nanobot onboard --config ../../../.nanobot/config.json');
     return;
   }
 
   // 检查端口是否已被占用
   if (isPortInUse(WEBHOOK_PORT)) {
-    console.log('[小龙虾] Nanobot gateway 已在运行 (端口 9000)');
+    console.log('[NanoBot] Nanobot gateway 已在运行 (端口 9000)');
     return;
   }
 
   // 检查 Python 解释器是否存在
   if (!fs.existsSync(NANOBOT_VENV_PYTHON)) {
-    console.log('[小龙虾] Nanobot 虚拟环境未安装，请先运行:');
-    console.log('[小龙虾]   cd vendor/nanobot && uv sync');
+    console.log('[NanoBot] Nanobot 虚拟环境未安装，请先运行:');
+    console.log('[NanoBot]   cd vendor/nanobot && uv sync');
     return;
   }
 
-  console.log('[小龙虾] 启动 Nanobot gateway...');
+  console.log('[NanoBot] 启动 Nanobot gateway...');
 
   // 设置环境变量，PYTHONPATH 解决 namespace package 问题
   const env = { ...process.env };
@@ -78,11 +78,11 @@ function startNanobotGateway() {
   });
 
   nanobotProcess.on('error', (err) => {
-    console.error('[小龙虾] 启动 Nanobot gateway 失败:', err.message);
+    console.error('[NanoBot] 启动 Nanobot gateway 失败:', err.message);
   });
 
   nanobotProcess.on('exit', (code) => {
-    console.log('[小龙虾] Nanobot gateway 已退出，代码:', code);
+    console.log('[NanoBot] Nanobot gateway 已退出，代码:', code);
     nanobotProcess = null;
   });
 }
@@ -195,7 +195,7 @@ function createTray() {
     }
   ]);
 
-  tray.setToolTip('👧 OpenClaw 桌面宠物');
+  tray.setToolTip('🤖 NanoBot 桌面宠物');
   tray.setContextMenu(contextMenu);
 
   // 点击托盘图标显示/隐藏
@@ -227,7 +227,7 @@ ipcMain.on('window-move', (event, { deltaX, deltaY }) => {
 
 // IPC: 打印日志到终端
 ipcMain.on('log', (event, message) => {
-  console.log('[小龙虾]', message);
+  console.log('[NanoBot]', message);
 });
 
 // 应用就绪
